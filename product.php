@@ -18,7 +18,7 @@ $row = $result->fetch_assoc();
 
 <title>Twilight Series Spa | HydroSpa</title>
 
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/styles.css">
 
 <style>
 

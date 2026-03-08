@@ -1,3 +1,6 @@
+<?php
+include "config/db.php";
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -93,17 +96,28 @@ $zipcode = $_GET['zipcode'];
 
 echo "<h3>Dealers near $zipcode</h3>";
 
-echo "<div class='dealer-card'>
-<h4>Spa World</h4>
-<p>St Louis, MO</p>
-<p>(314) 555-1234</p>
-</div>";
+$sql = "SELECT * FROM dealers WHERE zipcode LIKE '$zipcode%'";
 
-echo "<div class='dealer-card'>
-<h4>HydroSpa Dealers</h4>
-<p>Columbia, MO</p>
-<p>(573) 555-4567</p>
-</div>";
+$result = $conn->query($sql);
+
+if($result->num_rows > 0){
+
+while($row = $result->fetch_assoc()){
+
+echo "<div class='dealer-card'>";
+echo "<h4>".$row['name']."</h4>";
+echo "<p>".$row['city'].", ".$row['state']."</p>";
+echo "<p>".$row['phone']."</p>";
+echo "<a href='https://maps.google.com/?q=".$row['city']." ".$row['state']."' target='_blank'>View Map</a>";
+echo "</div>";
+
+}
+
+}else{
+
+echo "<p>No dealers found near this ZIP code.</p>";
+
+}
 
 }
 

@@ -50,3 +50,41 @@ margin-bottom:20px;
 font-size:20px;
 margin-bottom:30px;
 }
+.footer{
+background:#0d3c55;
+color:white;
+margin-top:60px;
+}
+
+.footer-container{
+display:flex;
+justify-content:space-between;
+padding:50px;
+flex-wrap:wrap;
+}
+
+.footer-col{
+width:250px;
+}
+
+.footer-col h3,
+.footer-col h4{
+margin-bottom:15px;
+}
+
+.footer-col a{
+display:block;
+color:#cfe6ef;
+text-decoration:none;
+margin-bottom:8px;
+}
+
+.footer-col a:hover{
+color:#2bb3a3;
+}
+
+.footer-bottom{
+text-align:center;
+padding:20px;
+border-top:1px solid rgba(255,255,255,0.2);
+}

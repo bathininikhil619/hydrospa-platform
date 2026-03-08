@@ -1,7 +1,19 @@
 <?php
 include "config/db.php";
 
-$sql = "SELECT * FROM products";
+$type = $_GET['type'] ?? '';
+
+if($type == 'hot'){
+    $sql = "SELECT * FROM products WHERE category='hot'";
+}
+elseif($type == 'swim'){
+    $sql = "SELECT * FROM products WHERE category='swim'";
+}
+else{
+    $sql = "SELECT * FROM products";
+}
+
+$result = $conn->query($sql);
 $result = $conn->query($sql);
 ?>
 
