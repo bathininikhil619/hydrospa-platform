@@ -1,3 +1,10 @@
+<?php
+include "config/db.php";
+
+$sql = "SELECT * FROM products";
+$result = $conn->query($sql);
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -61,45 +68,26 @@ font-size:18px;
 
 <section class="products">
 
-<div class="product-card">
-
-<img src="https://images.unsplash.com/photo-1588854337118-1c1a6c16c8c5">
-
-<h3>Twilight Series Spa</h3>
-
-<p class="price">$8,999</p>
-
-<a class="btn" href="#">View Details</a>
-
-</div>
-
+<?php while($row = $result->fetch_assoc()) { ?>
 
 <div class="product-card">
 
-<img src="https://images.unsplash.com/photo-1572331165267-854da2b10ccc">
+<img src="images/<?php echo $row['image']; ?>" alt="spa">
 
-<h3>Legend Swim Spa</h3>
+<h3><?php echo $row['name']; ?></h3>
 
-<p class="price">$15,499</p>
+<p class="price">$<?php echo $row['price']; ?></p>
 
-<a class="btn" href="#">View Details</a>
-
-</div>
-
-
-<div class="product-card">
-
-<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c">
-
-<h3>Challenger Hydro Spa</h3>
-
-<p class="price">$11,250</p>
-
-<a class="btn" href="#">View Details</a>
+<a href="product.php?id=<?php echo $row['id']; ?>" class="btn">
+View Details
+</a>
 
 </div>
+
+<?php } ?>
 
 </section>
+
 
 </body>
 </html>
