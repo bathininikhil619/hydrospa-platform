@@ -1,3 +1,15 @@
+
+
+<?php
+session_start();
+
+if(!isset($_SESSION['admin'])){
+    header("Location: login.php");
+    exit();
+}
+?>
+<a href="logout.php" style="float:right;margin:20px;">Logout</a>
+
 <?php
 include "../config/db.php";
 
