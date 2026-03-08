@@ -20,14 +20,13 @@ margin-left:20px;
 text-decoration:none;
 font-weight:bold;
 }
-
 .hero{
+padding:120px 40px;
 text-align:center;
-padding:120px 20px;
-background:url("https://images.unsplash.com/photo-1588854337118-1c1a6c16c8c5") center/cover;
+background:linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+url("../images/spa1.jpg") center/cover no-repeat;
 color:white;
 }
-
 .hero h2{
 font-size:48px;
 }
@@ -39,4 +38,15 @@ color:white;
 text-decoration:none;
 border-radius:5px;
 font-weight:bold;
+}
+
+.hero h1{
+font-size:48px;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:20px;
+margin-bottom:30px;
 }

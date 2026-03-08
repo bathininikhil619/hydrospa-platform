@@ -1,8 +1,12 @@
 <?php
 include "config/db.php";
 
-$sql = "SELECT * FROM products";
+$id = $_GET['id'];
+
+$sql = "SELECT * FROM products WHERE id=$id";
 $result = $conn->query($sql);
+
+$row = $result->fetch_assoc();
 ?>
 
 <!DOCTYPE html>
@@ -80,21 +84,19 @@ margin-top:30px;
 
 <div class="product-image">
 
-<img src="https://images.unsplash.com/photo-1588854337118-1c1a6c16c8c5">
+<img src="images/<?php echo $row['image']; ?>" alt="spa">
 
 </div>
 
 
 <div class="product-info">
 
-<h2>Twilight Series Spa</h2>
+<h2><?php echo $row['name']; ?></h2>
 
-<p class="price">$8,999</p>
+<p class="price">$<?php echo $row['price']; ?></p>
 
 <p>
-The Twilight Series Spa delivers advanced hydrotherapy and luxury comfort. 
-Designed with powerful massage jets, LED lighting, and energy-efficient 
-insulation for year-round relaxation.
+<?php echo $row['description']; ?>
 </p>
 
 <h3>Key Features</h3>
