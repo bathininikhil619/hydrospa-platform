@@ -8,7 +8,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
     if($username == "admin" && $password == "hydrospa123"){
         $_SESSION['admin'] = true;
-        header("Location: add-product.php");
+        header("Location: dashboard.php");
         exit();
     } else {
         $error = "Invalid login credentials";
