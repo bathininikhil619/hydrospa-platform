@@ -66,18 +66,7 @@ margin-top:30px;
 
 <body>
 
-<header class="navbar">
-
-<h1 class="logo">HydroSpa</h1>
-
-<nav>
-<a href="index.php">Home</a>
-<a href="products.php">Spas</a>
-<a href="#">Find Dealer</a>
-<a href="#">Contact</a>
-</nav>
-
-</header>
+<?php include "includes/header.php"; ?>
 
 
 <section class="product-container">
@@ -120,6 +109,6 @@ margin-top:30px;
 </div>
 
 </section>
-
+<?php include "includes/footer.php"; ?>
 </body>
 </html>

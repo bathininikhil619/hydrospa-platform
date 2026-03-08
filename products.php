@@ -1,3 +1,4 @@
+
 <?php
 include "config/db.php";
 
@@ -14,7 +15,8 @@ else{
 }
 
 $result = $conn->query($sql);
-$result = $conn->query($sql);
+
+
 ?>
 
 <!DOCTYPE html>
@@ -65,18 +67,7 @@ font-size:18px;
 
 <body>
 
-<header class="navbar">
-
-<h1 class="logo">HydroSpa</h1>
-
-<nav>
-<a href="index.php">Home</a>
-<a href="products.php">Spas</a>
-<a href="dealer-locator.php">Find Dealer</a>
-<a href="contact.php">Contact</a>
-</nav>
-
-</header>
+<?php include "includes/header.php"; ?>
 
 <section class="products">
 
@@ -99,6 +90,7 @@ View Details
 <?php } ?>
 
 </section>
+<?php include "includes/footer.php"; ?>
 
 
 </body>
