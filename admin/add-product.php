@@ -60,7 +60,6 @@ VALUES('$name','$price','$description','$image')";
 
 $conn->query($sql);
 
-echo "Product Added Successfully!";
 }
 ?>
 <a href="dashboard.php">← Back to Dashboard</a>
@@ -98,9 +97,19 @@ border:none;
 
 <body>
 
-<a href="logout.php" style="float:right;margin:20px;">Logout</a>
+<div style="display:flex;justify-content:space-between;margin-bottom:30px;">
+<div>
+<a href="dashboard.php">Dashboard</a> |
+<a href="add-product.php">Add Product</a>
+</div>
+
+<a href="logout.php">Logout</a>
+</div>
 
 <h2>Add New Spa Product</h2>
+<?php if($message != ""){ ?>
+<p style="color:green;font-weight:bold;"><?php echo $message; ?></p>
+<?php } ?>
 
 <?php if($message != ""){ ?>
 <p style="color:green;"><?php echo $message; ?></p>

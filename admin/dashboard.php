@@ -105,8 +105,9 @@ $<?php echo $row['price']; ?>
 <button>Edit</button>
 </a>
 
-<a href="delete-product.php?id=<?php echo $row['id']; ?>">
-<button class="delete">Delete</button>
+<a href="delete-product.php?id=<?php echo $row['id']; ?>" 
+onclick="return confirm('Are you sure you want to delete this spa product?')" 
+class="delete">Delete</a>
 </a>
 
 </td>
