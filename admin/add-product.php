@@ -41,28 +41,8 @@ $message = "❌ Error adding product";
 ?>
 
 
-<?php
-include "../config/db.php";
 
-if(isset($_POST['submit'])){
 
-$name = $_POST['name'];
-$price = $_POST['price'];
-$description = $_POST['description'];
-
-$image = $_FILES['image']['name'];
-$tmp = $_FILES['image']['tmp_name'];
-
-move_uploaded_file($tmp,"../images/".$image);
-
-$sql = "INSERT INTO products(name,price,description,image)
-VALUES('$name','$price','$description','$image')";
-
-$conn->query($sql);
-
-}
-?>
-<a href="dashboard.php">← Back to Dashboard</a>
 
 <!DOCTYPE html>
 <html>
@@ -90,6 +70,31 @@ background:#2bb3a3;
 color:white;
 border:none;
 }
+.admin-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#0d3c55;
+padding:15px 30px;
+color:white;
+margin-bottom:30px;
+}
+
+.admin-logo{
+font-size:20px;
+font-weight:bold;
+}
+
+.admin-nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-weight:bold;
+}
+
+.admin-nav a:hover{
+text-decoration:underline;
+}
 
 </style>
 
@@ -97,13 +102,18 @@ border:none;
 
 <body>
 
-<div style="display:flex;justify-content:space-between;margin-bottom:30px;">
-<div>
-<a href="dashboard.php">Dashboard</a> |
-<a href="add-product.php">Add Product</a>
+<div class="admin-header">
+
+<div class="admin-logo">
+HydroSpa Admin
 </div>
 
+<div class="admin-nav">
+<a href="dashboard.php">Dashboard</a>
+<a href="add-product.php">Add Product</a>
 <a href="logout.php">Logout</a>
+</div>
+
 </div>
 
 <h2>Add New Spa Product</h2>
@@ -111,9 +121,7 @@ border:none;
 <p style="color:green;font-weight:bold;"><?php echo $message; ?></p>
 <?php } ?>
 
-<?php if($message != ""){ ?>
-<p style="color:green;"><?php echo $message; ?></p>
-<?php } ?>
+
 
 <form method="POST" enctype="multipart/form-data">
 
